@@ -35,7 +35,7 @@ ${extraHead}
 </head>
 <body>
 <header class="site-header"><a class="brand" href="${homePath(lang)}"><svg class="mark" width="28" height="20" viewBox="0 0 28 20" aria-hidden="true"><rect x="0" y="0" width="13" height="9" rx="2.5" fill="var(--c1)" stroke="var(--accent)" stroke-width="1.5"/><rect x="15" y="0" width="9" height="9" rx="2.5" fill="var(--c2)"/><rect x="0" y="11" width="8" height="9" rx="2.5" fill="var(--c3)"/><rect x="10" y="11" width="14" height="9" rx="2.5" fill="var(--accent)"/></svg>${esc(config.siteName)}</a>
-<nav><a href="${homePath(lang)}">${t(lang, 'home')}</a> <a href="${toolsPath(lang)}">${t(lang, 'tools')}</a> ${switcher}</nav></header>
+<nav><a href="${homePath(lang)}">${t(lang, 'home')}</a> <a href="${toolsPath(lang)}">${t(lang, 'tools')}</a> ${lang === 'es' && config.guides?.length ? `<a href="/guias/">${t(lang, 'guides')}</a> ` : ''}${switcher}</nav></header>
 <main>
 ${body}
 </main>

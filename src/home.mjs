@@ -2,6 +2,7 @@ import { LANGS, copyOf, homePath, toolPath } from './i18n.mjs';
 import { tokenSpans } from './templates/tokens.mjs';
 import { rateCard } from './templates/ratecard.mjs';
 import { toolsFor } from './tools/index.mjs';
+import { guidesFor, guideList } from './guides/index.mjs';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -18,6 +19,8 @@ export function pages(config) {
 <a class="btn ghost" href="${toolPath(lang, tools[1].slug[lang])}">${esc(c(lang, 'ctaSecondary'))}</a>
 </div></section>
 <h2 class="section-title">${esc(c(lang, 'toolsTitle'))}</h2>
-${rateCard(lang, tools)}`,
+${rateCard(lang, tools)}${lang === 'es' && guidesFor(config).length ? `
+<h2 class="section-title">Guías</h2>
+${guideList(guidesFor(config))}` : ''}`,
   }));
 }

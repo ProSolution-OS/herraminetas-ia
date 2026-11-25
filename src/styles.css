@@ -79,6 +79,14 @@ pre.result{color:var(--ink);font-size:.95rem}
 .instrument small{color:var(--muted)}
 .ad-slot{min-height:100px;margin:28px 0}
 
+/* Guías */
+.byline{color:var(--muted);font-size:.95rem;margin:-6px 0 20px}
+.guide{max-width:68ch}
+.guide h2{margin-top:36px}
+.related{margin-top:40px;padding:16px 20px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px}
+.related h2{margin:0 0 8px;font-size:1.1rem}
+.related ul{margin:0;padding-left:1.2em}
+
 /* Artículo */
 article{max-width:68ch;margin-top:12px}
 article ol{padding-left:1.3em}

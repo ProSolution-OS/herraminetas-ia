@@ -10,7 +10,7 @@ const optional = async (rel) => (existsSync(join(here, rel)) ? import(pathToFile
 /** Page = {key, lang, path, title, description, body, jsonld?, noindex?} */
 export async function collectPages(config) {
   const pages = [];
-  for (const rel of ['src/home.mjs', 'src/tools/index.mjs', 'src/legal.mjs']) {
+  for (const rel of ['src/home.mjs', 'src/tools/index.mjs', 'src/guides/index.mjs', 'src/legal.mjs']) {
     const mod = await optional(rel);
     if (mod) pages.push(...mod.pages(config));
   }

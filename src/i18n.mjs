@@ -1,6 +1,6 @@
 const dict = {
   es: {
-    home: 'Inicio', tools: 'Herramientas', language: 'English',
+    home: 'Inicio', tools: 'Herramientas', guides: 'Guías', language: 'English',
     homeTitle: 'Herramientas de IA gratuitas: calculadoras y utilidades',
     homeDesc: 'Calculadora de costo de APIs de IA, contador de tokens y generador de prompts. Gratis y sin registro.',
     homeH1: 'Cuenta los tokens antes de pagar por ellos',
@@ -12,7 +12,7 @@ const dict = {
     rights: 'Todos los derechos reservados.',
   },
   en: {
-    home: 'Home', tools: 'Tools', language: 'Español',
+    home: 'Home', tools: 'Tools', guides: 'Guides', language: 'Español',
     homeTitle: 'Free AI Tools: Calculators and Utilities',
     homeDesc: 'AI API cost calculator, token counter and prompt generator. Free, no sign-up.',
     homeH1: 'Count the tokens before you pay for them',

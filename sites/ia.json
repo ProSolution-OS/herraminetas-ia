@@ -3,5 +3,6 @@
   "siteName": "Herramientas IA",
   "adsensePublisherId": "pub-3747681331852269",
   "contactEmail": "qfreddy03@gmail.com",
-  "tools": ["llm-cost", "token-counter", "prompt-generator"]
+  "tools": ["llm-cost", "token-counter", "prompt-generator"],
+  "guides": ["que-es-un-token", "calcular-costo-app-ia", "reducir-costo-api-ia", "guia-de-prompts", "ventana-de-contexto", "elegir-modelo-de-lenguaje", "glosario-ia"]
 }

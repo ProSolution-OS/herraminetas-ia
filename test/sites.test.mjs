@@ -31,7 +31,7 @@ for (const id of ids) {
 
     const xml = await readFile(join(out, 'sitemap.xml'), 'utf8');
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-    assert.equal(locs.length, 12 + config.tools.length * 2);
+    assert.equal(locs.length, 12 + config.tools.length * 2 + (config.guides?.length ? config.guides.length + 1 : 0));
     for (const l of locs) {
       assert.ok(l.startsWith(config.domain + '/'), l);
       await access(join(out, fileFor(l.replace(config.domain, ''))));
