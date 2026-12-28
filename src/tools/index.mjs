@@ -27,7 +27,7 @@ export function pages(config) {
       const c = tool.content[lang];
       out.push({
         key: 'tool-' + tool.id, lang, path: toolPath(lang, tool.slug[lang]), title: tool.title[lang], description: tool.description[lang],
-        body: `<h1>${esc(c.h1)}</h1>\n<section class="instrument">${tool.form(lang)}</section>\n<div class="ad-slot" aria-hidden="true"></div>\n${articleHtml(lang, c)}`,
+        body: `<h1>${esc(c.h1)}</h1>\n<section class="instrument">${tool.form(lang)}</section>\n${articleHtml(lang, c)}`,
         jsonld: [
           { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: tool.title[lang], description: tool.description[lang],
             applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web', inLanguage: lang,

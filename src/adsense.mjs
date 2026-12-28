@@ -5,17 +5,23 @@ export function publisherId(config) {
   return id;
 }
 
-/** Fragmento JS (sin etiquetas <script>) que carga AdSense. Cadena vacía si no hay ID. */
-export function adsenseSnippet(config) {
+/** Etiqueta <script> oficial de AdSense para <head>. Cadena vacía si no hay ID. */
+export function adsenseScriptTag(config) {
   const id = publisherId(config);
   if (!id) return '';
-  return `var s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-${id}';document.head.appendChild(s);`;
+  return `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-${id}" crossorigin="anonymous"></script>`;
 }
 
-/** Metaetiqueta de verificación de propiedad: no carga anuncios ni usa cookies. */
+/** Metaetiqueta de verificación de propiedad. */
 export function adsenseMeta(config) {
   const id = publisherId(config);
   return id ? `<meta name="google-adsense-account" content="ca-${id}">` : '';
+}
+
+/** Bloque completo de AdSense para <head>: metaetiqueta + script oficial. */
+export function adsenseHead(config) {
+  const id = publisherId(config);
+  return id ? `${adsenseMeta(config)}\n${adsenseScriptTag(config)}` : '';
 }
 
 export function adsTxt(config) {

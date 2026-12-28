@@ -8,15 +8,14 @@ import { build } from '../build.mjs';
 const base = { domain: 'https://ejemplo.com', siteName: 'Test', contactEmail: 'a@ejemplo.com' };
 const ID = 'pub-3747681331852269';
 
-test('con ID, todas las páginas llevan la metaetiqueta de verificación de AdSense y ningún script estático', async () => {
+test('con ID, todas las páginas llevan la metaetiqueta y el script oficial de AdSense en <head>', async () => {
   const out = await mkdtemp(join(tmpdir(), 'site-'));
   await build({ ...base, adsensePublisherId: ID }, out);
   for (const p of ['index.html', 'en/index.html', 'herramientas/costo-llm/index.html', 'privacidad/index.html']) {
     const html = await readFile(join(out, p), 'utf8');
-    assert.ok(html.includes(`<meta name="google-adsense-account" content="ca-${ID}">`), p);
-    assert.ok(!/<script[^>]+src="[^"]*googlesyndication/.test(html), p);
     const head = html.match(/<head>([\s\S]*?)<\/head>/)[1];
-    assert.ok(head.includes('google-adsense-account'), `${p}: la metaetiqueta debe estar en <head>`);
+    assert.ok(head.includes(`<meta name="google-adsense-account" content="ca-${ID}">`), `${p}: falta metaetiqueta en <head>`);
+    assert.ok(head.includes(`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-${ID}`), `${p}: falta script de AdSense en <head>`);
   }
 });
 

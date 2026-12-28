@@ -34,10 +34,10 @@ export function guideList(guides) {
 
 function guideBody(g, config) {
   const related = toolsFor({ tools: g.tools });
-  const sections = g.sections.map((s, i) => `<h2>${esc(s.h)}</h2>
+  const sections = g.sections.map((s) => `<h2>${esc(s.h)}</h2>
 ${(s.p ?? []).map((p) => `<p>${esc(p)}</p>`).join('\n')}
 ${s.ul ? `<ul>${s.ul.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
-${s.ol ? `<ol>${s.ol.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}${i === 1 ? '\n<div class="ad-slot" aria-hidden="true"></div>' : ''}`).join('\n');
+${s.ol ? `<ol>${s.ol.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}`).join('\n');
   return `<article class="guide">
 <h1>${esc(g.title)}</h1>
 <p class="byline">Publicado el ${longDate(g.published)} · ${readMinutes(g)} min de lectura · ${esc(config.siteName)}</p>
